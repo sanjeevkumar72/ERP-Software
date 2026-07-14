@@ -1,0 +1,181 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Aboutus";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="employee-page">
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <div>
+            <h2>Employee Management</h2>
+            <p>Manage all employees from one place.</p>
+        </div>
+
+        <button class="btn-primary">+ Add Employee</button>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="summary-row">
+
+        <div class="summary-card">
+            <h4>Total Employees</h4>
+            <h2>120</h2>
+        </div>
+
+        <div class="summary-card">
+            <h4>Present</h4>
+            <h2>114</h2>
+        </div>
+
+        <div class="summary-card">
+            <h4>On Leave</h4>
+            <h2>04</h2>
+        </div>
+
+        <div class="summary-card">
+            <h4>New Joiners</h4>
+            <h2>02</h2>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="search-panel">
+
+        <input type="text" placeholder="Search Employee..." />
+
+        <select>
+            <option>All Departments</option>
+            <option>IT</option>
+            <option>HR</option>
+            <option>Accounts</option>
+            <option>Production</option>
+        </select>
+
+        <button class="btn-search">Search</button>
+
+    </div>
+
+    <!-- Employee Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>EMP001</td>
+                    <td>Rahul Sharma</td>
+                    <td>IT</td>
+                    <td>Software Engineer</td>
+                    <td>9876543210</td>
+                    <td>rahul@gmail.com</td>
+                    <td><span class="status active">Active</span></td>
+
+                    <td>
+
+                        <button class="btn-view">View</button>
+
+                        <button class="btn-edit">Edit</button>
+
+                        <button class="btn-delete">Delete</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>EMP002</td>
+                    <td>Amit Kumar</td>
+                    <td>HR</td>
+                    <td>HR Manager</td>
+                    <td>9123456780</td>
+                    <td>amit@gmail.com</td>
+                    <td><span class="status active">Active</span></td>
+
+                    <td>
+
+                        <button class="btn-view">View</button>
+
+                        <button class="btn-edit">Edit</button>
+
+                        <button class="btn-delete">Delete</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>EMP003</td>
+                    <td>Neha Singh</td>
+                    <td>Accounts</td>
+                    <td>Accountant</td>
+                    <td>9988776655</td>
+                    <td>neha@gmail.com</td>
+                    <td><span class="status inactive">Inactive</span></td>
+
+                    <td>
+
+                        <button class="btn-view">View</button>
+
+                        <button class="btn-edit">Edit</button>
+
+                        <button class="btn-delete">Delete</button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+
+    <div class="pagination">
+
+        <button>Previous</button>
+
+        <button class="active-page">1</button>
+
+        <button>2</button>
+
+        <button>3</button>
+
+        <button>Next</button>
+
+    </div>
+
+</div>

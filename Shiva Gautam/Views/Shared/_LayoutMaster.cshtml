@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <h2>Vertex</h2>
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="/guest/home">Dashboard</a></li>
+                <li><a href="/guest/aboutus">Employees</a></li>
+                <li><a href="/guest/services">Attendance</a></li>
+                <li><a href="/guest/contactus">Inventory</a></li>
+                <li><a href="/guest/gallery">Reports</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <div id="middlepart">
+
+        @RenderBody()
+
+    </div>
+
+    <footer>
+
+        <div class="footerpart">
+
+            <h3>About ERP</h3>
+
+            <p>
+                Professional ERP Software for Employee,
+                Payroll, Inventory and Reporting.
+            </p>
+
+        </div>
+
+        <div class="footerpart">
+
+            <h3>Main Modules</h3>
+
+            <ul>
+                <li>Dashboard</li>
+                <li>Employees</li>
+                <li>Attendance</li>
+                <li>Inventory</li>
+                <li>Reports</li>
+            </ul>
+
+        </div>
+
+        <div class="footerpart">
+
+            <h3>Contact</h3>
+
+            <p>Email : vertex@gmail.com</p>
+            <p>Phone : +91 9876543210</p>
+            <p>Support : Mon - Sat</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
