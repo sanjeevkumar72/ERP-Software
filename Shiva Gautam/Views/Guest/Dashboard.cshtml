@@ -1,0 +1,200 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<link href="~/css/dashboard.css" rel="stylesheet" />
+
+<div class="dashboard">
+
+    <div class="page-header">
+        <div>
+            <h2>Overview Dashboard</h2>
+            <p>Welcome back, Admin. Here is what's happening today.</p>
+        </div>
+
+        <div class="date-box">
+            <span class="calendar-icon">📅</span>
+            <div>
+                <strong>@DateTime.Now.ToString("dddd")</strong>
+                <span>@DateTime.Now.ToString("dd MMM yyyy")</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image-Matched Top-Border KPI Cards Grid -->
+    <div class="card-row">
+
+        <div class="dashboard-card status-blue">
+            <div class="card-meta">
+                <h4>Total Employees</h4>
+                <div class="card-icon blue-icon">👥</div>
+            </div>
+            <div class="card-body-metrics">
+                <h2>125</h2>
+                <span class="trend up">+5 this month</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card status-green">
+            <div class="card-meta">
+                <h4>Present Today</h4>
+                <div class="card-icon green-icon">🎯</div>
+            </div>
+            <div class="card-body-metrics">
+                <h2>118</h2>
+                <span class="trend neutral">94.4% Rate</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card status-orange">
+            <div class="card-meta">
+                <h4>Pending Leaves</h4>
+                <div class="card-icon orange-icon">⏳</div>
+            </div>
+            <div class="card-body-metrics">
+                <h2>08</h2>
+                <span class="trend warning">Needs Action</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card status-purple">
+            <div class="card-meta">
+                <h4>Inventory Items</h4>
+                <div class="card-icon purple-icon">📦</div>
+            </div>
+            <div class="card-body-metrics">
+                <h2>542</h2>
+                <span class="trend down">23 Low Stock</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="content-row">
+
+        <div class="table-box">
+            <div class="box-header">
+                <h3>Recent Active Directory</h3>
+                <span class="badge-count">4 Updates</span>
+            </div>
+
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee Details</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="id-col">#101</td>
+                        <td>
+                            <div class="user-meta">
+                                <span class="avatar-placeholder">RS</span>
+                                <strong>Rahul Sharma</strong>
+                            </div>
+                        </td>
+                        <td><span class="dept-tag">IT Team</span></td>
+                        <td><span class="status status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id-col">#102</td>
+                        <td>
+                            <div class="user-meta">
+                                <span class="avatar-placeholder">AK</span>
+                                <strong>Amit Kumar</strong>
+                            </div>
+                        </td>
+                        <td><span class="dept-tag">HR & Talent</span></td>
+                        <td><span class="status status-leave">On Leave</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id-col">#103</td>
+                        <td>
+                            <div class="user-meta">
+                                <span class="avatar-placeholder">NS</span>
+                                <strong>Neha Singh</strong>
+                            </div>
+                        </td>
+                        <td><span class="dept-tag">Accounts</span></td>
+                        <td><span class="status status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id-col">#104</td>
+                        <td>
+                            <div class="user-meta">
+                                <span class="avatar-placeholder">RV</span>
+                                <strong>Rohit Verma</strong>
+                            </div>
+                        </td>
+                        <td><span class="dept-tag">Production</span></td>
+                        <td><span class="status status-absent">Absent</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="attendance-box">
+            <h3>Attendance Split</h3>
+            <div class="attendance-list">
+                <div class="attendance-item">
+                    <span class="label-group"><span class="indicator green"></span> Present</span>
+                    <strong class="metric-val">118</strong>
+                </div>
+                <div class="attendance-item">
+                    <span class="label-group"><span class="indicator red"></span> Absent</span>
+                    <strong class="metric-val">07</strong>
+                </div>
+                <div class="attendance-item">
+                    <span class="label-group"><span class="indicator orange"></span> Leave</span>
+                    <strong class="metric-val">08</strong>
+                </div>
+                <div class="attendance-item">
+                    <span class="label-group"><span class="indicator blue"></span> Late Entry</span>
+                    <strong class="metric-val">04</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Management Panel -->
+    <div class="bottom-row">
+
+        <div class="activity-box">
+            <h3>Audit Logs</h3>
+            <div class="timeline-container">
+                <div class="timeline-step">
+                    <div class="step-icon"></div>
+                    <div class="step-content">Employee <strong>Rahul</strong> synced with production db.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-icon"></div>
+                    <div class="step-content">Payroll sheets auto-generated for current lifecycle.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-icon"></div>
+                    <div class="step-content">Inventory cron job triggered: low stock flags updated.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-box">
+            <h3>Instant Operations</h3>
+            <div class="action-flex">
+                <button class="btn-neo-primary">Create New Employee</button>
+                <button class="btn-neo-secondary">Log Attendance</button>
+                <button class="btn-neo-secondary">Rebuild Payroll</button>
+                <button class="btn-neo-secondary">Export Schema</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

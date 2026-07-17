@@ -4,27 +4,68 @@ namespace Shiva_Gautam.Controllers
 {
     public class GuestController : Controller
     {
-        public IActionResult Home()
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Login(string email, string password)
+        {
+
+            if (email == "abc@gmail.com" && password == "admin@123")
+            {
+                HttpContext.Session.SetString("email", email);
+                return RedirectToAction("Dashboard");
+
+            }
+            ViewBag.ErrorMessage = "Invalid email or password";
+            return View();
+        }
+        public IActionResult Dashboard()
         {
             return View();
         }
 
-        public IActionResult Contactus()
+        public IActionResult Employees()
         {
             return View();
         }
 
-        public IActionResult Aboutus()
+        public IActionResult Inventory()
         {
             return View();
         }
 
-        public IActionResult Services()
+        public IActionResult Attendence()
         {
             return View();
         }
 
-        public IActionResult Gallery()
+        public IActionResult Reports()
+        {
+            return View();
+        }
+        public IActionResult Hrms()
+        {
+            return View();
+        }
+
+        public IActionResult ProjectMgm()
+        {
+            return View();
+        }
+
+        public IActionResult DocumentMgm()
+        {
+            return View();
+        }
+
+        public IActionResult AdminPanel()
+        {
+            return View();
+        }
+
+        public IActionResult Settings()
         {
             return View();
         }
