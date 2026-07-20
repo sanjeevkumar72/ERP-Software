@@ -21,12 +21,14 @@
 body {
     background-color: #f8fafc;
     overflow-x: hidden;
+    width: 100%;
+    min-height: 100vh;
 }
 
 .login-container {
     display: flex;
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
 }
 
 /* Left Panel - Brand Showcase */
@@ -37,13 +39,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 60px;
+    padding: 40px;
     overflow: hidden;
 }
 
 .brand-wrapper {
     position: relative;
     z-index: 10;
+    width: 100%;
     max-width: 440px;
 }
 
@@ -63,10 +66,11 @@ body {
 
 .brand-title {
     color: #ffffff;
-    font-size: 42px;
+    font-size: 2.5rem; /* Fluid dynamic rem allocation sizing scale */
     font-weight: 700;
     letter-spacing: -1px;
     margin-bottom: 20px;
+    line-height: 1.2;
 }
 
     .brand-title span {
@@ -114,7 +118,7 @@ body {
     background: #f8fafc;
     background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px);
     background-size: 30px 30px;
-    padding: 40px;
+    padding: 40px 24px;
 }
 
 .login-card {
@@ -124,13 +128,13 @@ body {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.7);
-    padding: 50px 40px;
+    padding: 40px 30px;
     border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(0, 0, 0, 0.01);
 }
 
 .card-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
 }
 
     .card-header h2 {
@@ -148,7 +152,7 @@ body {
 
 /* Forms styling */
 .form-group {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
     .form-group label {
@@ -161,6 +165,7 @@ body {
 
 .input-wrapper {
     position: relative;
+    width: 100%;
 }
 
 .form-group input {
@@ -190,7 +195,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    flex-wrap: wrap; /* Aligns layout targets perfectly if components crush values */
+    gap: 10px;
+    margin-bottom: 28px;
     font-size: 14px;
 }
 
@@ -295,6 +302,7 @@ body {
 
 .arrow-icon {
     transition: transform 0.2s ease;
+    flex-shrink: 0;
 }
 
 .btn-submit:hover .arrow-icon {
@@ -309,58 +317,75 @@ body {
     font-size: 13px;
 }
 
-/* Responsive Overrides */
-@media(max-width: 1024px) {
+/* ====================================================
+    DYNAMIC VIEWPORT ADJUSTMENT MEDIA MATRIX
+======================================================= */
+@media (max-width: 1024px) {
     .login-left {
-        width: 35%;
-        padding: 40px;
+        width: 38%;
+        padding: 40px 24px;
     }
 
     .login-right {
-        width: 65%;
+        width: 62%;
     }
 
     .brand-title {
-        font-size: 34px;
+        font-size: 2rem;
     }
 }
 
-@media(max-width: 768px) {
+@media (max-width: 850px) {
+    /* Safe stack transform before standard layout breaks to prevent tight compression compression profiles */
     .login-container {
         flex-direction: column;
     }
 
     .login-left {
         width: 100%;
-        min-height: 200px;
-        padding: 40px 24px;
-        align-items: flex-start;
+        min-height: auto;
+        padding: 50px 30px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .brand-wrapper {
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .brand-logo {
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
 
     .brand-title {
-        font-size: 28px;
-        margin-bottom: 8px;
+        font-size: 2.25rem;
+        margin-bottom: 12px;
     }
 
     .brand-subtitle {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .login-right {
         width: 100%;
-        padding: 32px 16px;
-        background-image: none;
+        padding: 40px 20px;
+        background-image: none; /* Strip dots matrix style rule for mobile layout efficiency */
     }
 
     .login-card {
-        padding: 32px 20px;
-        border-radius: 16px;
+        padding: 24px 16px;
+        border-radius: 0;
         box-shadow: none;
         border: none;
         background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .login-footer {
+        margin-top: 48px;
     }
 }

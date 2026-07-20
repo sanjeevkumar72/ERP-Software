@@ -6,33 +6,43 @@
     padding: 24px !important;
     background-color: #f8fafc !important;
     box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 100vh !important;
 }
 
     .dashboard * {
         box-sizing: border-box !important;
     }
 
-    /* Header context and aligned controls */
+    /* Header context and aligned controls - Responsive Flex layout */
     .dashboard .page-header {
         display: flex !important;
         justify-content: space-between !important;
         align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 16px !important;
         margin-bottom: 28px !important;
     }
 
-        .dashboard .page-header h2 {
-            font-size: 24px !important;
-            font-weight: 700 !important;
-            color: #0f172a !important;
-            margin: 0 0 4px 0 !important;
-            letter-spacing: -0.02em !important;
-        }
+    .dashboard .header-text {
+        flex: 1 !important;
+        min-width: 260px !important;
+    }
 
-        .dashboard .page-header p {
-            color: #64748b !important;
-            font-size: 14px !important;
-            margin: 0 !important;
-        }
+    .dashboard .page-header h2 {
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        margin: 0 0 4px 0 !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    .dashboard .page-header p {
+        color: #64748b !important;
+        font-size: 14px !important;
+        margin: 0 !important;
+        line-height: 1.5 !important;
+    }
 
     .dashboard .date-box {
         display: flex !important;
@@ -59,12 +69,10 @@
             color: #64748b !important;
         }
 
-    /* ==========================================================================
-   100% Image-Matched Curved Top-Border Cards Implementation
-   ========================================================================== */
+    /* Intelligent Auto-Filling Responsive Card Row */
     .dashboard .card-row {
         display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
         gap: 20px !important;
         margin-bottom: 28px !important;
     }
@@ -72,13 +80,13 @@
     .dashboard .dashboard-card {
         background: #ffffff !important;
         border: 1px solid #e2e8f0 !important;
-        border-radius: 20px !important; /* Perfect rounded corners match */
+        border-radius: 20px !important;
         padding: 24px 20px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
         position: relative !important;
-        overflow: hidden !important; /* Keeps the inner top arc layout clean */
+        overflow: hidden !important;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01) !important;
     }
 
@@ -89,7 +97,7 @@
             top: -1px !important;
             left: -1px !important;
             right: -1px !important;
-            height: 24px !important; /* Hugs and rolls down the corners slightly */
+            height: 24px !important;
             border-top-left-radius: 20px !important;
             border-top-right-radius: 20px !important;
             border-top: 3px solid transparent !important;
@@ -99,7 +107,7 @@
             z-index: 1 !important;
         }
 
-        /* Custom 1:1 Color configs that apply only to the curved top arc */
+        /* Color accents for curved top card stroke profiles */
         .dashboard .dashboard-card.status-blue::before {
             border-top-color: #3b82f6 !important;
             border-left-color: #3b82f6 !important;
@@ -118,8 +126,8 @@
             border-right-color: #f59e0b !important;
         }
 
-        .dashboard .dashboard-card.status-red::before {
-            border-top-color: #a855f7 !important; /* Elegant purple accent match from image */
+        .dashboard .dashboard-card.status-purple::before {
+            border-top-color: #a855f7 !important;
             border-left-color: #a855f7 !important;
             border-right-color: #a855f7 !important;
         }
@@ -176,6 +184,8 @@
         justify-content: space-between !important;
         position: relative !important;
         z-index: 2 !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
     }
 
     .dashboard .dashboard-card h2 {
@@ -191,6 +201,7 @@
         font-weight: 600 !important;
         padding: 3px 8px !important;
         border-radius: 6px !important;
+        white-space: nowrap !important;
     }
 
         .dashboard .trend.up {
@@ -213,12 +224,18 @@
             color: #dc2626 !important;
         }
 
-    /* Structural Content Containers matching your layout */
+    /* Main Dynamic Workspace Configuration Grid */
     .dashboard .content-row {
         display: grid !important;
         grid-template-columns: 2.6fr 1.4fr !important;
         gap: 20px !important;
         margin-bottom: 28px !important;
+    }
+
+    /* Forces structural containment inside flex/grid contexts for scroll bars */
+    .dashboard .table-card-wrapper {
+        min-width: 0 !important;
+        width: 100% !important;
     }
 
     .dashboard .table-box,
@@ -229,6 +246,7 @@
         border: 1px solid #e2e8f0 !important;
         border-radius: 16px !important;
         padding: 20px !important;
+        height: 100% !important;
     }
 
     .dashboard .box-header {
@@ -255,11 +273,18 @@
         border-radius: 999px !important;
     }
 
-    /* Clean Seamless Data Tables */
+    /* Inline Dynamic Overflow Matrix Table Wrapper */
+    .dashboard .table-responsive-container {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
     .dashboard .modern-table {
         width: 100% !important;
         border-collapse: collapse !important;
         text-align: left !important;
+        min-width: 500px !important; /* Preserves column integrity on extreme compressions */
     }
 
         .dashboard .modern-table th {
@@ -278,6 +303,7 @@
             font-size: 13.5px !important;
             color: #334155 !important;
             border-bottom: 1px solid #f8fafc !important;
+            white-space: nowrap !important;
         }
 
         .dashboard .modern-table tr:hover td {
@@ -306,6 +332,7 @@
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
+        flex-shrink: 0 !important;
     }
 
     .dashboard .user-meta strong {
@@ -320,15 +347,17 @@
         border-radius: 6px !important;
         font-size: 12px !important;
         color: #475569 !important;
+        white-space: nowrap !important;
     }
 
-    /* Micro pill status tags */
+    /* Micro status badges */
     .dashboard .status {
         display: inline-flex !important;
         font-size: 11px !important;
         font-weight: 600 !important;
         padding: 3px 8px !important;
         border-radius: 6px !important;
+        white-space: nowrap !important;
     }
 
     .dashboard .status-active {
@@ -346,7 +375,7 @@
         color: #dc2626 !important;
     }
 
-    /* Attendance Side List Container */
+    /* Attendance Panel Sidebar List Split */
     .dashboard .attendance-list {
         display: flex !important;
         flex-direction: column !important;
@@ -362,6 +391,7 @@
         border-radius: 12px !important;
         background: #f8fafc !important;
         border: 1px solid #f1f5f9 !important;
+        gap: 10px !important;
     }
 
     .dashboard .label-group {
@@ -376,6 +406,7 @@
         width: 6px !important;
         height: 6px !important;
         border-radius: 50% !important;
+        flex-shrink: 0 !important;
     }
 
         .dashboard .indicator.green {
@@ -399,7 +430,7 @@
         font-weight: 700 !important;
     }
 
-    /* Audit Log Timelines */
+    /* Audit Log Framework Panels */
     .dashboard .bottom-row {
         display: grid !important;
         grid-template-columns: 1.7fr 1.3fr !important;
@@ -425,14 +456,16 @@
         border-radius: 50% !important;
         background: #cbd5e1 !important;
         margin-top: 6px !important;
+        flex-shrink: 0 !important;
     }
 
     .dashboard .step-content {
         font-size: 13px !important;
         color: #475569 !important;
+        line-height: 1.4 !important;
     }
 
-    /* Operations Panels Grid Buttons */
+    /* Operations Flex Buttons Layout Setup */
     .dashboard .action-flex {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
@@ -446,37 +479,65 @@
             font-size: 13px !important;
             font-weight: 600 !important;
             cursor: pointer !important;
+            width: 100% !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
         }
 
     .dashboard .btn-neo-primary {
         background: #0f172a !important;
         color: #ffffff !important;
         border: none !important;
+        transition: background-color 0.15s ease !important;
     }
+
+        .dashboard .btn-neo-primary:hover {
+            background: #1e293b !important;
+        }
 
     .dashboard .btn-neo-secondary {
         background: #ffffff !important;
         border: 1px solid #e2e8f0 !important;
         color: #475569 !important;
+        transition: all 0.15s ease !important;
     }
 
-/* Media Breakpoints */
-@media (max-width: 1024px) {
-    .dashboard .card-row {
-        grid-template-columns: repeat(2, 1fr) !important;
-    }
+        .dashboard .btn-neo-secondary:hover {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+        }
 
-    .dashboard .content-row, .dashboard .bottom-row {
+/* Global Responsive Refinement Breakpoints */
+@media (max-width: 1150px) {
+    .dashboard .content-row,
+    .dashboard .bottom-row {
         grid-template-columns: 1fr !important;
     }
 }
 
-@media (max-width: 640px) {
-    .dashboard .card-row {
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 16px !important;
+    }
+
+        .dashboard .page-header {
+            margin-bottom: 20px !important;
+        }
+
+        .dashboard .date-box {
+            width: 100% !important;
+            justify-content: center !important;
+        }
+}
+
+@media (max-width: 480px) {
+    .dashboard .action-flex {
         grid-template-columns: 1fr !important;
     }
 
-    .dashboard .action-flex {
-        grid-template-columns: 1fr !important;
+    .dashboard .page-header h2 {
+        font-size: 20px !important;
     }
 }

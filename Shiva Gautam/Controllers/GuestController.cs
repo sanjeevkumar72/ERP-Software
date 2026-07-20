@@ -30,13 +30,17 @@ namespace Shiva_Gautam.Controllers
         {
             return View();
         }
-
-        public IActionResult Inventory()
+        public IActionResult EmpAddRequirement()
         {
             return View();
         }
 
         public IActionResult Attendence()
+        {
+            return View();
+        }
+
+        public IActionResult AddAttendance()
         {
             return View();
         }
@@ -49,8 +53,16 @@ namespace Shiva_Gautam.Controllers
         {
             return View();
         }
+        public IActionResult AddEmpHrm()
+        {
+             return View();
+        }
 
         public IActionResult ProjectMgm()
+        {
+            return View();
+        }
+        public IActionResult AddProjectMgm()
         {
             return View();
         }

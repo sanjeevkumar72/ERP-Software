@@ -9,18 +9,20 @@
 
 <div class="hr-dashboard-container">
 
+    <!-- Page Header Setup -->
     <div class="page-header">
-        <div>
+        <div class="header-text">
             <h2>Employee Requirements & Profiles</h2>
             <p>Manage standard verification parameters, required checklists, onboarding paperwork, and profile configuration rules.</p>
         </div>
 
-        <button class="save-btn">
+        <a href="@Url.Action("EmpAddRequirement", "Guest")" class="save-btn" style="text-decoration: none; display: inline-flex; align-items: center;">
             <span class="custom-btn-icon"></span>
             Add Requirement
-        </button>
+        </a>
     </div>
 
+    <!-- Dynamic Smart-Grid Layout Wrapper -->
     <div class="settings-grid">
 
         <!-- 01. GENERAL PROFILE REQUIREMENTS -->
