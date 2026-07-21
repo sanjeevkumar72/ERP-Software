@@ -2,7 +2,7 @@
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 @{
-    ViewData["Title"] = "Attendance";
+    ViewData["Title"] = "Attendence";
     Layout = "~/Views/Shared/_LayoutMaster.cshtml";
 }
 
@@ -12,17 +12,17 @@
 
     <!-- Header Hub -->
     <div class="page-header">
-        <div>
+        <div class="header-text">
             <h2>Attendance Management</h2>
             <p>Track global checkpoints, monthly metrics, total late limits, and remaining leave buckets.</p>
         </div>
 
-        <button class="btn-add">
-            + Mark Attendance
-        </button>
+        <a href="@Url.Action("AddAttendance", "Guest")" class="btn-add" style="text-decoration: none; display: inline-flex; align-items: center;">
+            + Mark Attendence
+        </a>
     </div>
 
-    <!-- Top Grid Cards Counters: Pure Horizontal Row -->
+    <!-- Top Grid Cards Counters: Dynamic Flex/Grid Matrix -->
     <div class="dashboard-cards">
         <div class="card present">
             <h3>120</h3>
@@ -44,25 +44,35 @@
 
     <!-- Query Filter Hub -->
     <div class="filter-box">
-        <input type="text" placeholder="Search Employee...">
-        <select>
-            <option>All Departments</option>
-            <option>IT Component</option>
-            <option>HR Department</option>
-            <option>Sales Matrix</option>
-        </select>
-        <input type="date">
-        <select>
-            <option>All Statuses</option>
-            <option>Present</option>
-            <option>Absent</option>
-            <option>Leave</option>
-            <option>Late</option>
-        </select>
-        <button class="btn-search">Run Search</button>
+        <div class="filter-field">
+            <input type="text" placeholder="Search Employee...">
+        </div>
+        <div class="filter-field">
+            <select>
+                <option>All Departments</option>
+                <option>IT Component</option>
+                <option>HR Department</option>
+                <option>Sales Matrix</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <input type="date">
+        </div>
+        <div class="filter-field">
+            <select>
+                <option>All Statuses</option>
+                <option>Present</option>
+                <option>Absent</option>
+                <option>Leave</option>
+                <option>Late</option>
+            </select>
+        </div>
+        <div class="filter-field action-field">
+            <button class="btn-search">Run Search</button>
+        </div>
     </div>
 
-    <!-- Core Database Full Width Roster Table -->
+    <!-- Core Database Full Width Roster Table Container -->
     <div class="table-box">
         <table>
             <thead>
@@ -97,8 +107,10 @@
                         <span class="status present-status">Present</span>
                     </td>
                     <td>
-                        <button class="edit">Edit</button>
-                        <button class="delete">Delete</button>
+                        <div class="action-buttons">
+                            <button class="edit">Edit</button>
+                            <button class="delete">Delete</button>
+                        </div>
                     </td>
                 </tr>
                 <tr>
@@ -116,8 +128,10 @@
                         <span class="status late-status">Late</span>
                     </td>
                     <td>
-                        <button class="edit">Edit</button>
-                        <button class="delete">Delete</button>
+                        <div class="action-buttons">
+                            <button class="edit">Edit</button>
+                            <button class="delete">Delete</button>
+                        </div>
                     </td>
                 </tr>
                 <tr>
@@ -135,8 +149,10 @@
                         <span class="status leave-status">Leave</span>
                     </td>
                     <td>
-                        <button class="edit">Edit</button>
-                        <button class="delete">Delete</button>
+                        <div class="action-buttons">
+                            <button class="edit">Edit</button>
+                            <button class="delete">Delete</button>
+                        </div>
                     </td>
                 </tr>
             </tbody>
