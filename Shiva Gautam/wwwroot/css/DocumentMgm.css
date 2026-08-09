@@ -43,6 +43,31 @@
         line-height: 1.5;
     }
 
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg,#4f46e5,#4338ca);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+    .save-btn:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79,70,229,.35);
+    }
+
+    .save-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
     /* Master Command Activation Button */
     .hr-dashboard-container .save-btn {
         background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);

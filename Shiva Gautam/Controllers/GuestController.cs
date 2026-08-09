@@ -71,8 +71,17 @@ namespace Shiva_Gautam.Controllers
         {
             return View();
         }
+        public IActionResult AddDocMgmSave()
+        {
+            return View();
+        }
 
         public IActionResult AdminPanel()
+        {
+            return View();
+        }
+
+        public IActionResult AddAdminPanel()
         {
             return View();
         }
@@ -81,5 +90,15 @@ namespace Shiva_Gautam.Controllers
         {
             return View();
         }
+
+        public IActionResult DepartmentManagement()
+        {
+            return View();
+        }
+
+        public IActionResult LeaveManagement()
+                    {
+            return View();
+        }   
     }
 }
